@@ -1,7 +1,7 @@
 /* Reveal ASCII art one character at a time in random order,
    hold it, blip, vanish, and start again */
 (() => {
-    const DURATION = 5000; // ms until the full picture is visible
+    const DURATION = 2500; // ms until the full picture is visible
     const HOLD = 6000;     // ms the full picture stays put
     const BLANK = 800;     // ms of empty box before playing again
     // Blip: [opacity, ms] steps played just before the picture vanishes

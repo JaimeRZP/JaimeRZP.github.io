@@ -137,14 +137,16 @@ body {
     animation: typing 4s steps(20, end) infinite, blink 0.5s step-end infinite alternate;
 }
 
-/* Animated by reveal.js and pour.js instead of the typing effect */
+/* Animated by reveal.js, pour.js and stars.js instead of the typing effect */
 .ascii-reveal,
-.ascii-pour {
+.ascii-pour,
+.ascii-stars {
     text-align: center; /* centre the picture in its box */
 }
 
 .ascii-reveal pre,
-.ascii-pour pre {
+.ascii-pour pre,
+.ascii-stars pre {
     text-align: left;
     animation: none;
     border-right: none;
@@ -154,6 +156,14 @@ body {
     margin: 0;
     line-height: 1; /* rows close together */
     vertical-align: top; /* no gap below the picture */
+}
+
+/* Small characters, so the telescope has enough detail */
+.ascii-stars pre {
+    margin: 0;
+    font-size: 9px;
+    line-height: 9px;
+    vertical-align: top;
 }
 
 .ascii-background {
