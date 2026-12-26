@@ -50,15 +50,16 @@
     }
 
     async function play() {
+        pre.textContent = blank.join("");
         while (true) {
-            pre.textContent = blank.join("");
-            await wait(BLANK);
             await reveal();
             await wait(HOLD);
             for (const [opacity, ms] of BLIP) {
                 pre.style.opacity = opacity;
                 await wait(ms);
             }
+            pre.textContent = blank.join("");
+            await wait(BLANK);
         }
     }
 

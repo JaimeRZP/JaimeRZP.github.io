@@ -23,6 +23,36 @@ let grid = Array.from({ length: rows }, () =>
     Array.from({ length: cols }, () => Math.random() > 0.85 ? 1 : 0)
 );
 
+/* ---------- keep going across pages ---------- */
+const STORE = "life-grid"; // kept by the browser until the tab is closed
+
+// Fit an existing pattern into the current window size
+function fit(old) {
+    return Array.from({ length: rows }, (_, r) =>
+        Array.from({ length: cols }, (_, c) => (old[r] && old[r][c]) || 0)
+    );
+}
+
+function save() {
+    try {
+        sessionStorage.setItem(STORE, grid.map(row => row.join("")).join("\n"));
+    } catch { /* storage unavailable: the next page starts afresh */ }
+}
+
+function restore() {
+    try {
+        const saved = sessionStorage.getItem(STORE);
+        if (saved) grid = fit(saved.split("\n").map(row => [...row].map(Number)));
+    } catch { /* keep the current grid */ }
+}
+
+restore();
+window.addEventListener("pagehide", save);
+// Back/forward can bring back a frozen page: catch up with the latest pattern
+window.addEventListener("pageshow", e => {
+    if (e.persisted) restore();
+});
+
 /* ---------- mouse ---------- */
 let mouse = { col: -1, row: -1 };
 
@@ -93,9 +123,7 @@ function render() {
 function resize() {
     cols = Math.ceil(window.innerWidth / charWidth);
     rows = Math.ceil(window.innerHeight / charHeight);
-    grid = Array.from({ length: rows }, () =>
-        Array.from({ length: cols }, () => 0)
-    );
+    grid = fit(grid);
 }
 
 window.addEventListener("resize", resize);

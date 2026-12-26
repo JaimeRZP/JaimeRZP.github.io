@@ -154,6 +154,7 @@ body {
 
 .ascii-pour pre {
     margin: 0;
+    font-size: 11px; /* keeps the drink within the shared box height */
     line-height: 1; /* rows close together */
     vertical-align: top; /* no gap below the picture */
 }
@@ -310,5 +311,17 @@ body {
     .timeline-row {
         display: block;
         margin-bottom: 6px;
+    }
+}
+
+/* Same box height on every page while the boxes sit side by side.
+   389px is the height of the tallest one, the text in about. */
+@media (min-width: 1020px) {
+    .column {
+        min-height: 389px;
+    }
+
+    .timeline {
+        align-self: stretch;
     }
 }
