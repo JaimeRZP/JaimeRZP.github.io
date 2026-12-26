@@ -15,9 +15,15 @@
 </head>
 <body>
     <div id="ascii-background" class="ascii-background"></div>
+    <nav class="top-nav" aria-label="Index">
+        <a href="/index.html" aria-current="page">about</a>
+        <a href="/career.html">career</a>
+        <a href="/research.html">research</a>
+        <a href="/students.html">students</a>
+    </nav>
     <div class="container">
         <div class="column">
-            <div class="ascii-art">
+            <div class="ascii-art ascii-reveal">
                 <pre>
 ##**=####%*=*---=-=#*#####********
 ****=##--::--:.:.::-::+=#*****+***
@@ -46,24 +52,25 @@
             <p>jaime.ruiz-zapatero@ucl.ac.uk</p>
             <p>
                 Research Software Engineer at University College London (UCL)
-                working on Vera Rubin and Euclid.
+                working on the Vera Rubin telescope and the Euclid European
+                space mission.
             </p>
             <p>
-                My research focuses on the quantification and propagation of
-                uncertainty in Cosmology using state-of-the-art statistical
-                methods and machine learning techniques.
+                My research focuses on the statistical modelling of systematic
+                effects in modern galaxy surveys using machine learning
+                techniques.
             </p>
-            <p>Are you a student looking for work?</p>
-            <p>Shoot me an email and we can figure something out.</p>
         </div>
 
-        <div class="column">
-            <p class="column-title"><b>Index:</b></p>
+        <div class="column opportunities">
+            <p class="column-title"><b>Opportunities:</b></p>
             <ul>
-                <li><a href="/index.html">about</a></li>
-                <li><a href="/career.html">career</a></li>
-                <li><a href="/research.html">research</a></li>
-                <li><a href="/students.html">students</a></li>
+                <li>
+                    <a href="https://ras.ac.uk/awards-and-grands/undergraduate-summer-bursaries" target="_blank">RAS undergraduate summer bursary</a>:
+                    funding for a summer research project of six to ten weeks.
+                </li>
+                <!-- When the advert is out, link it like the entry above -->
+                <li>Upcoming PhD project: details to follow.</li>
             </ul>
         </div>
     </div>
@@ -76,6 +83,7 @@
         </div>
     </div>
 
+    <script src="reveal.js"></script>
     <!-- Game of Life script MUST be loaded last -->
     <script src="life.js"></script>
 </body>

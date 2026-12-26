@@ -13,10 +13,16 @@
 </head>
 <body>
     <div id="ascii-background" class="ascii-background"></div>
+    <nav class="top-nav" aria-label="Index">
+        <a href="/index.html">about</a>
+        <a href="/career.html">career</a>
+        <a href="/research.html">research</a>
+        <a href="/students.html" aria-current="page">students</a>
+    </nav>
     <div class="container">
         <div class="column">
-            <div class="ascii-art">
-                <pre>                                                                             
+            <div class="ascii-art ascii-pour">
+                <pre>
         ___
       /    \
     /   _    \
@@ -42,35 +48,26 @@
                 \ _________o___ /
                   \    o  .   /
                     \   .   /
-                     \   /
-                      | |
-                      | |
-                      | |
-                      | |
-                   ___| |___
-                _--         --_
-                  -----------
-                </pre>
+                      \   /
+                       | |
+                       | |
+                       | |
+                       | |
+                    ___| |___
+                 _--         --_
+                   -----------</pre>
             </div>
         </div>
-        <div class="column">
-            <p class="column-title"><b> <span class="bsc-student">Bsc</span> / <span class="summer-student">Summer</span> / <span class="msci-student">Msc </span> / <span class="phd-student">PhD </span> Students:</b></p>
-            <ul class="icons">
+        <div class="column wide timeline">
+            <!-- timeline.js draws the chart from this list and then hides it -->
+            <ul class="timeline-data">
                 <li> <b><span class="msci-student">Yanhan Wang</span></b> (Oct 2026 - Current): Hierarchical Bayesian cosmic shear measurement
                 <li> <b><span class="msci-student">Tanvi Sattiraju</span></b> (Sept 2025 - April 2026): Gaussian Process cosmography with DESI DRI
                 <li> <b><span class="msci-student">Sampada Adhikari</span></b> (Sept 2025 - April 2026): Quantifying differences between KiDS and DES photometry (co-supervised with Ellen Hang)
-                <li> <b><span class="summer-student">Tanvi Sattiraju</span></b> (June-July 2025): Building an auto-differentible pipeline for cosmographical data
-                <li> <b><span class="summer-student">Sampada Adhikari</span></b> (June-July 2025): Quantifying the capacity of Stage-IV surveys to change our knowledge of cosmological constraints
+                <li> <b><span class="internship-student">Louis Roulston Clare</span></b> (Nov 2025): Generalization of field names inside heracles.py
+                <li> <b><span class="internship-student">Tanvi Sattiraju</span></b> (June-July 2025): Building an auto-differentible pipeline for cosmographical data
+                <li> <b><span class="internship-student">Sampada Adhikari</span></b> (June-July 2025): Quantifying the capacity of Stage-IV surveys to change our knowledge of cosmological constraints
                 <li> <b><span class="bsc-student">Shreya Banerjee</span></b> (Sept 2024 - April 2025): The State of Neutrino Mass Constraints in Particle Physics and Cosmology
-            </ul>
-        </div>
-        <div class="column">
-            <p class="column-title"><b>Index:</b></p>
-            <ul>    
-                <li><a href="/index.html">about</a></li>
-                <li><a href="/career.html">career</a></li>
-                <li><a href="/research.html">research</a></li>
-                <li><a href="/students.html">students</a></li>
             </ul>
         </div>
     </div>
@@ -82,6 +79,8 @@
         </div>
     </div>
 
+    <script src="pour.js"></script>
+    <script src="timeline.js"></script>
     <!-- Game of Life script MUST be loaded last -->
     <script src="life.js"></script>
 </body>

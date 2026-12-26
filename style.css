@@ -7,6 +7,33 @@ body {
     position: relative;
 }
 
+.top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 30px;
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 10px 20px;
+    border: 1px solid white;
+    box-sizing: border-box;
+}
+
+.top-nav a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.top-nav a:hover {
+    color: #8a8a8a;
+    text-decoration: underline;
+}
+
+.top-nav a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
 .container {
     position: relative;
     display: flex;
@@ -23,6 +50,12 @@ body {
     box-sizing: border-box;
 }
 
+/* Takes the place of two columns, gap included */
+.wide {
+    width: 620px;
+    max-width: 100%;
+}
+
 .column a {
     color: #ffffff; /* Set the hyperlink color to green */
     text-decoration: none; /* Remove the underline */
@@ -31,6 +64,26 @@ body {
 .column a:hover {
     color: #8a8a8a; /* Change color to red when hovered */
     text-decoration: underline; /* Add underline on hover */
+}
+
+/* Links inside running text need to look like links */
+.opportunities a,
+.listing a {
+    text-decoration: underline;
+}
+
+/* Keep subscripts from pushing the lines apart */
+.listing sub {
+    line-height: 0;
+}
+
+.listing .details {
+    color: #b0b0b0;
+}
+
+.opportunities li,
+.listing li {
+    margin-bottom: 13px;
 }
 
 .bottom-text {
@@ -84,6 +137,25 @@ body {
     animation: typing 4s steps(20, end) infinite, blink 0.5s step-end infinite alternate;
 }
 
+/* Animated by reveal.js and pour.js instead of the typing effect */
+.ascii-reveal,
+.ascii-pour {
+    text-align: center; /* centre the picture in its box */
+}
+
+.ascii-reveal pre,
+.ascii-pour pre {
+    text-align: left;
+    animation: none;
+    border-right: none;
+}
+
+.ascii-pour pre {
+    margin: 0;
+    line-height: 1; /* rows close together */
+    vertical-align: top; /* no gap below the picture */
+}
+
 .ascii-background {
     position: fixed;
     inset: 0;
@@ -113,14 +185,120 @@ body {
 }
 
 .bsc-student {
-    color: rgb(255, 230, 128); /* Change this to your desired color */
+    color: rgb(255, 230, 128);
 }
-.summer-student {
-    color: rgb(122, 202, 255); /* Change this to your desired color */
+.internship-student {
+    color: rgb(122, 202, 255);
 }
 .phd-student {
-    color: rgb(126, 255, 163); /* Change this to your desired color */
+    color: rgb(126, 255, 163);
 }
 .msci-student {
-    color: rgb(255, 125, 125); /* Change this to your desired color */
+    color: rgb(255, 125, 125);
+}
+
+/* ---------- student timeline ---------- */
+.timeline {
+    position: relative;
+    align-self: flex-start; /* keep its own height next to the picture */
+}
+
+/* Hidden on screen once the chart is drawn, still read by screen readers */
+.timeline-ready .timeline-data {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 20px;
+    margin-bottom: 15px;
+}
+
+.timeline-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    background-color: currentColor;
+}
+
+.timeline-row {
+    display: flex;
+    align-items: center;
+}
+
+.timeline-name {
+    flex: 0 0 165px;
+}
+
+.timeline-track {
+    position: relative;
+    flex: 1;
+    height: 30px;
+}
+
+.timeline-grid {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #333333;
+}
+
+.timeline-block {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    box-sizing: border-box;
+    background-color: currentColor;
+    border-right: 2px solid black; /* gap between back-to-back projects */
+}
+
+.timeline-block:hover,
+.timeline-block:focus-visible {
+    outline: 1px solid white;
+    outline-offset: 1px;
+}
+
+/* Ongoing projects fade out instead of ending */
+.timeline-current {
+    border-right: none;
+    background: linear-gradient(to right, currentColor 60%, transparent);
+}
+
+.timeline-axis .timeline-track {
+    height: 18px;
+    border-top: 1px solid #8a8a8a;
+}
+
+.timeline-tick {
+    position: absolute;
+    top: 4px;
+    font-size: 11px;
+    color: #b0b0b0;
+    white-space: nowrap;
+}
+
+.timeline-tip {
+    position: absolute;
+    z-index: 1;
+    width: 260px;
+    padding: 8px;
+    border: 1px solid white;
+    box-sizing: border-box;
+    background-color: black;
+    pointer-events: none;
+}
+
+@media (max-width: 680px) {
+    .timeline-row {
+        display: block;
+        margin-bottom: 6px;
+    }
 }

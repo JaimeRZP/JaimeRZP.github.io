@@ -13,6 +13,12 @@
 </head>
 <body>
     <div id="ascii-background" class="ascii-background"></div>
+    <nav class="top-nav" aria-label="Index">
+        <a href="/index.html">about</a>
+        <a href="/career.html">career</a>
+        <a href="/research.html" aria-current="page">research</a>
+        <a href="/students.html">students</a>
+    </nav>
     <div class="container">
         <div class="column">
             <div class="ascii-art">
@@ -38,38 +44,35 @@
                 </pre>
             </div>
         </div>
-        <div class="column">
-            <p class="column-title"><b>Research:</b></p>
-            <p>My research focuses in the the statistical and computational challenges arising in the analysis of
-                large scale structure data in cosmology. Cosmology is currently experiencing an unprecedented rise
-                in the quantity and quality of data. The Dark Energy Spectroscopic Instrument (DESI) has already
-                recorded more galaxy spectra in its first two years of operations than previously done in the whole
-                history of humanity. Moreover, next-generation surveys such as Legacy Survey of Space and Time
-                (LSST), Euclid, the Nancy Grace Roman space telescope, the Simons Observatory
-                promise to further accelerate this trend in the next decade. In order to match the quality of the data,
-                physicists are starting to incorporate into their theoretical predictions more of the physical, observational
-                and instrumental effects which, until now, could be overlooked. In practice this translates into a
-                dramatic increase in the number of parameters that future analyses will have to consider. </p>
-    
+        <!-- Both lists run from newest to oldest -->
+        <div class="column listing">
+            <p class="column-title"><b>Selected publications:</b></p>
+            <ul>
+                <li><a href="https://arxiv.org/abs/2611.37637" target="_blank">Euclid. High signal-to-noise angular power spectrum reconstruction with limited sky coverage</a>
+                    <br><span class="details">Nov 2026, arXiv:2611.37637</span></li>
+                <li><a href="https://arxiv.org/abs/2310.08306" target="_blank">LimberJack.jl: auto-differentiable methods for angular power spectra analyses</a>
+                    <br><span class="details">Oct 2023, arXiv:2310.08306</span></li>
+                <li><a href="https://arxiv.org/abs/2201.07025" target="_blank">Model-independent constraints on Ω<sub>m</sub> and H(z) from the link between geometry and growth</a>
+                    <br><span class="details">Jan 2022, arXiv:2201.07025</span></li>
+                <li><a href="https://arxiv.org/abs/2105.12108" target="_blank">The growth of density perturbations in the last ~10 billion years from tomographic large-scale structure data</a>
+                    <br><span class="details">May 2021, arXiv:2105.12108</span></li>
+            </ul>
         </div>
-        <div class="column">
-            <p>This combination
-                of large data sets with complex models will overwhelm current inference methods, greatly
-                limiting the scope of future cosmological analyses to the point of defeating the purpose of the newly
-                commissioned facilities. My work tackles the challenges posed by the up-coming generation of data in two distinctive ways.
-                I am interested in increasing the scope of cosmological models as well as improving models of systematic
-                effects to resolve the current inconsistencies between different cosmological analyses. I also
-                aim to accelerate the inference methods by which models are constrained given the greatest and
-                latest data sets. In order to do so I make extensive use of machine learning methods and new
-                computational methods.</p>
-        </div>
-        <div class="column">
-            <p class="column-title"><b>Index:</b></p>
-            <ul>    
-                <li><a href="/index.html">about</a></li>
-                <li><a href="/career.html">career</a></li>
-                <li><a href="/research.html">research</a></li>
-                <li><a href="/students.html">students</a></li>
+        <div class="column listing">
+            <p class="column-title"><b>Selected repositories:</b></p>
+            <ul>
+                <li><a href="https://github.com/JaimeRZP/znn" target="_blank">znn</a>
+                    <br>Photometric redshift estimation using data-driven template fitting
+                    <br><span class="details">Python, since 2026</span></li>
+                <li><a href="https://github.com/JaimeRZP/MicroCanonicalHMC.jl" target="_blank">MicroCanonicalHMC.jl</a>
+                    <br>Implementation of arXiv:2212.08549 in Julia
+                    <br><span class="details">Julia, since 2023</span></li>
+                <li><a href="https://github.com/JaimeRZP/LimberJack.jl" target="_blank">LimberJack.jl</a>
+                    <br>Auto-differentiable methods for cosmology
+                    <br><span class="details">Julia, since 2023</span></li>
+                <li><a href="https://github.com/JaimeRZP/heracles" target="_blank">heracles</a>
+                    <br>Harmonic-space statistics on the sphere
+                    <br><span class="details">Python, since 2022</span></li>
             </ul>
         </div>
     </div>
